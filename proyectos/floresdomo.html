@@ -181,7 +181,7 @@
   <section class="fd-intro">
     <div class="fd-trailer">
       <p class="fd-label">Trailer</p>
-      <video controls playsinline preload="metadata" poster="../img/floresdomo.jpg">
+      <video controls playsinline preload="metadata" poster="../img/floresdomo-poster.jpg">
         <source src="../videos/floresdomo/trailer.mp4" type="video/mp4">
         Tu navegador no soporta video HTML5.
       </video>
@@ -254,7 +254,17 @@ function generateImagesArray(basePath, baseName, totalImages, extension = 'jpg')
   return images;
 }
 
-let images = generateImagesArray("../img/floresdomo", "floresdomo", 5);
+let images = [
+  "../img/floresdomo/floresdomo6.jpg",
+  "../img/floresdomo/floresdomo7.jpg",
+  "../img/floresdomo/floresdomo8.jpg",
+  "../img/floresdomo/floresdomo9.jpg",
+  "../img/floresdomo/floresdomo1.jpg",
+  "../img/floresdomo/floresdomo2.jpg",
+  "../img/floresdomo/floresdomo3.jpg",
+  "../img/floresdomo/floresdomo4.jpg",
+  "../img/floresdomo/floresdomo5.jpg",
+];
 let currentIndex = 0;
 
 const grid = document.getElementById('image-grid');
