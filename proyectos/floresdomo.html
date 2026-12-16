@@ -10,46 +10,109 @@
 
   <style>
     html { scroll-behavior: smooth; }
+    body { background: #000; }
 
-    .project-description {
-      max-width: 800px;
-      margin: 4rem auto 2rem auto;
-      padding: 0 1rem;
-      text-align: center;
-      color: #ccc;
+    .fd-main { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .fd-hero { text-align: center; padding: 4.5rem 1rem 2.5rem; }
+    .fd-kicker {
+      font-size: 1rem; letter-spacing: .35em; color: #999;
+      text-transform: uppercase; margin-bottom: 1.2rem;
+    }
+    .fd-hero h2 {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: normal; line-height: 0.95; letter-spacing: .02em;
+      text-transform: uppercase; color: #fff; margin: 0 auto 1.2rem;
+      max-width: 1050px;
+    }
+    .fd-rule {
+      width: 70px; height: 2px; background: #fff; margin: 1.2rem auto 1.4rem; opacity: .8;
+    }
+    .fd-award {
+      font-size: 1rem; letter-spacing: .16em; color: #bbb;
+      text-transform: uppercase; margin-bottom: .4rem;
+    }
+    .fd-credit-top { font-size: .95rem; letter-spacing: .2em; color: #777; text-transform: uppercase; }
+
+    .fd-label {
+      font-size: .9rem; letter-spacing: .32em; color: #888;
+      text-transform: uppercase; margin-bottom: .9rem; text-align: center;
     }
 
-    .project-description h2 {
-      font-size: 2rem;
-      color: #fff;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    .project-description .intro {
-      font-size: 1rem;
-      color: #fff;
-      margin-bottom: 2rem;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
-
-    .image-grid {
+    /* Introducción: trailer + sinopsis */
+    .fd-intro {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-      padding: 2rem;
-      max-width: 1400px;
-      margin: 0 auto;
+      grid-template-columns: minmax(250px, 330px) 1fr;
+      gap: 3.2rem; align-items: center;
+      padding: 1.5rem 0 4.5rem;
     }
+    .fd-trailer video {
+      width: 100%; height: auto; display: block;
+      border-radius: 16px; background: #000;
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 24px 24px 0 rgba(255,255,255,.06);
+    }
+    .fd-trailer .fd-label { text-align: center; }
 
-    .image-grid video { width: 100%; height: auto; cursor: pointer; }
-    .image-grid img { width: 100%; height: auto; cursor: pointer; transition: opacity 0.3s; }
-    .image-grid img:hover { opacity: 0.9; }
+    .fd-text h3 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: normal; text-transform: uppercase; letter-spacing: .04em;
+      color: #fff; margin-bottom: 1.2rem;
+    }
+    .fd-text p { font-size: 1.15rem; line-height: 1.5; color: #bbb; margin-bottom: 1rem; letter-spacing: .02em; }
 
+    .fd-meta { list-style: none; margin: 1.8rem 0 1.8rem; border-top: 1px solid rgba(255,255,255,.15); }
+    .fd-meta li {
+      display: grid; grid-template-columns: 130px 1fr; gap: 1rem;
+      padding: .55rem 0; border-bottom: 1px solid rgba(255,255,255,.12);
+      font-size: 1rem; letter-spacing: .04em; color: #ccc; line-height: 1.35;
+    }
+    .fd-meta li span { color: #777; text-transform: uppercase; letter-spacing: .2em; font-size: .85rem; }
+
+    .fd-button {
+      display: inline-block; text-decoration: none; color: #fff;
+      border: 1px solid #fff; padding: .7rem 1.4rem;
+      font-size: .95rem; letter-spacing: .2em; text-transform: uppercase;
+      transition: background .25s, color .25s;
+    }
+    .fd-button:hover { background: #fff; color: #000; }
+
+    /* Stills */
+    .fd-stills { padding: 1.5rem 0 4.5rem; }
+    .fd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .fd-grid figure {
+      margin: 0; overflow: hidden; background: #000;
+      border: 1px solid rgba(255,255,255,.14); border-radius: 12px;
+    }
+    .fd-grid figure.fd-big { grid-column: span 2; grid-row: span 2; }
+    .fd-grid img {
+      width: 100%; height: 100%; aspect-ratio: 1 / 1;
+      object-fit: cover; display: block; cursor: pointer;
+      transition: transform .5s ease, opacity .3s;
+    }
+    .fd-grid img:hover { transform: scale(1.04); opacity: .9; }
+
+    /* Créditos */
+    .fd-credits { padding: 0 0 4.5rem; }
+    .fd-credits-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .1rem 3rem; max-width: 1000px; margin: 0 auto;
+    }
+    .fd-credits-grid p {
+      display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      padding: .55rem 0; border-bottom: 1px solid rgba(255,255,255,.1);
+      font-size: 1rem; letter-spacing: .04em; color: #ddd;
+    }
+    .fd-credits-grid p span { color: #888; text-transform: uppercase; font-size: .85rem; letter-spacing: .12em; }
+
+    /* Lightbox */
     .lightbox {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, .92);
       display: none; flex-direction: column; justify-content: center; align-items: center;
       z-index: 1000;
     }
@@ -61,18 +124,25 @@
     }
 
     .back-to-top {
-      position: fixed; bottom: 20px; right: 20px;
+      position: fixed; bottom: 20px; right:20px;
       background: #000; color: #fff; padding: 10px 15px;
       border: 1px solid #fff; border-radius: 50%;
       text-decoration: none; font-size: 1.5rem; text-align: center;
-      z-index: 1001; transition: background 0.3s;
+      z-index: 1001; transition: background .3s;
     }
     .back-to-top:hover { background: #333; }
+    footer { text-align: center; padding: 2rem; font-size: .8rem; color: #666; background-color: #000; margin-top: 2rem; }
 
-    footer { text-align: center; padding: 2rem; font-size: 0.8rem; color: #666; background-color: #000; margin-top: 4rem; }
+    @media (max-width: 900px) {
+      .fd-intro { grid-template-columns: 1fr; gap: 2.5rem; }
+      .fd-trailer { max-width: 300px; margin: 0 auto; }
+      .fd-grid { grid-template-columns: repeat(2, 1fr); }
+      .fd-credits-grid { grid-template-columns: 1fr; }
+      .fd-hero { padding-top: 3rem; }
+    }
   </style>
 </head>
-<body>
+<body id="top">
 
   <header class="header">
     <div class="top-nav">
@@ -98,36 +168,63 @@
     </div>
   </header>
 
-<main>
-  <section class="project-description">
-    <h2>La Inteligencia de las Flores — FullDome</h2>
-    <p class="intro">Videoarte inmersivo FullDome de 20 minutos.</p>
-    <p>La inteligencia de las flores es una pieza de videoarte inmersivo FullDome de 20 minutos. Parte de una relectura contemporánea del ensayo homónimo de Maurice Maeterlinck (1907) y lo traslada a la geometría esférica del domo. Allí, las orquídeas y flores nativas colombianas se presentan como un sistema de inteligencia vegetal que cuestiona la jerarquía antropocéntrica.</p>
-    <p>La obra usa el antropomorfismo de forma deliberada, como herramienta de empatía y no como afirmación científica: una voz en off, tratada como un susurro interno, articula las reflexiones de Maeterlinck sobre la voluntad y el ingenio de las flores, y el espectador se reconoce en el esfuerzo reproductivo y la resistencia de la orquídea.</p>
-    <p>Construida con fotografía macro, fotogrametría, animación generativa en TouchDesigner y sonido espacializado, propone una subjetividad no humana dicha en lenguaje inmersivo: proyectada a escala monumental, la flor rodea al espectador y le habla en lugar de ser observada.</p>
-    <p><strong>Estreno:</strong> Festival Domo Lleno 2026, Planetario de Bogotá, 3 de diciembre de 2026. Obra ganadora de la Beca de Creación de Videoarte para Domo de la Línea de Arte, Ciencia y Tecnología — IDARTES.</p>
-    <p><strong>Formato:</strong> Domemaster circular 1:1, 180°, 4096 × 4096 px, 60 fps, ProRes 4444; audio espacializado 7.1 y estéreo.</p>
-    <p><a href="https://drive.proton.me/urls/44EK8QBE0M#n6nfa82jsLwV" target="_blank" rel="noopener">Ver video de preselección (2048 × 2048 px, 30 fps)</a></p>
+<main class="fd-main">
+
+  <section class="fd-hero">
+    <p class="fd-kicker">Videoarte inmersivo FullDome · 20 minutos · 2026</p>
+    <h2>La Inteligencia de las Flores</h2>
+    <div class="fd-rule"></div>
+    <p class="fd-award">Obra ganadora de la Beca de Creación de Videoarte para Domo de la Línea de Arte, Ciencia y Tecnología — IDARTES</p>
+    <p class="fd-credit-top">Dirección: Renzo Rospigliosi Bustamante</p>
   </section>
 
-  <section class="project-description">
-    <h2>Créditos</h2>
-    <p>Dirección, concepto y animación generativa: Renzo Rospigliosi Bustamante</p>
-    <p>Modelado y animación 3D: Cristian Usma</p>
-    <p>Animación 2D: Colectivo Guatín</p>
-    <p>Cámara y edición: Sonia Rojas y David de Salvador</p>
-    <p>Diseño de sonido y composición: Sofía Ossa</p>
-    <p>Locución: Sofía Escobar</p>
-    <p>Textos: Maurice Maeterlinck y Estefanía Ávila</p>
-    <p>Asesoría de investigación y preparación de muestras: Estefanía Ávila</p>
-    <p>Recopilación de muestras: Estudiantes de botánica de Alejandra Ayarza</p>
-    <p>Asesoría en botánica: Iván Gallego y Santiago Reinoso</p>
-    <p>Producción: Anlli Henao</p>
-    <p>Laboratorio: Lirio Blanco</p>
+  <section class="fd-intro">
+    <div class="fd-trailer">
+      <p class="fd-label">Trailer</p>
+      <video controls playsinline preload="metadata" poster="../img/floresdomo.jpg">
+        <source src="../videos/floresdomo/trailer.mp4" type="video/mp4">
+        Tu navegador no soporta video HTML5.
+      </video>
+    </div>
+
+    <div class="fd-text">
+      <h3>Sinopsis</h3>
+      <p>La inteligencia de las flores es una pieza de videoarte inmersivo FullDome de 20 minutos. Parte de una relectura contemporánea del ensayo homónimo de Maurice Maeterlinck (1907) y lo traslada a la geometría esférica del domo. Allí, las orquídeas y flores nativas colombianas se presentan como un sistema de inteligencia vegetal que cuestiona la jerarquía antropocéntrica.</p>
+      <p>La obra usa el antropomorfismo de forma deliberada, como herramienta de empatía y no como afirmación científica: una voz en off, tratada como un susurro interno, articula las reflexiones de Maeterlinck sobre la voluntad y el ingenio de las flores, y el espectador se reconoce en el esfuerzo reproductivo y la resistencia de la orquídea.</p>
+      <p>Construida con fotografía macro, fotogrametría, animación generativa en TouchDesigner y sonido espacializado, propone una subjetividad no humana dicha en lenguaje inmersivo: proyectada a escala monumental, la flor rodea al espectador y le habla en lugar de ser observada.</p>
+
+      <ul class="fd-meta">
+        <li><span>Estreno</span>Festival Domo Lleno 2026, Planetario de Bogotá — 3 de diciembre de 2026</li>
+        <li><span>Formato</span>Domemaster circular 1:1, 180°, 4096 × 4096 px, 60 fps, ProRes 4444</li>
+        <li><span>Audio</span>Espacializado 7.1 y estéreo</li>
+        <li><span>Texto base</span>La inteligencia de las flores, Maurice Maeterlinck (1907)</li>
+      </ul>
+
+      <a class="fd-button" href="https://drive.proton.me/urls/44EK8QBE0M#n6nfa82jsLwV" target="_blank" rel="noopener">Ver video de preselección (2048 × 2048 px, 30 fps)</a>
+    </div>
   </section>
 
-  <section class="image-grid" id="image-grid">
-    <!-- Las imágenes se generarán automáticamente -->
+  <section class="fd-stills">
+    <p class="fd-label">Stills</p>
+    <div class="fd-grid" id="image-grid"></div>
+  </section>
+
+  <section class="fd-credits">
+    <p class="fd-label">Créditos</p>
+    <div class="fd-credits-grid">
+      <p><span>Dirección, concepto y animación generativa</span>Renzo Rospigliosi Bustamante</p>
+      <p><span>Modelado y animación 3D</span>Cristian Usma</p>
+      <p><span>Animación 2D</span>Colectivo Guatín</p>
+      <p><span>Cámara y edición</span>Sonia Rojas y David de Salvador</p>
+      <p><span>Diseño de sonido y composición</span>Sofía Ossa</p>
+      <p><span>Locución</span>Sofía Escobar</p>
+      <p><span>Textos</span>Maurice Maeterlinck y Estefanía Ávila</p>
+      <p><span>Asesoría de investigación y preparación de muestras</span>Estefanía Ávila</p>
+      <p><span>Recopilación de muestras</span>Estudiantes de botánica de Alejandra Ayarza</p>
+      <p><span>Asesoría en botánica</span>Iván Gallego y Santiago Reinoso</p>
+      <p><span>Producción</span>Anlli Henao</p>
+      <p><span>Laboratorio</span>Lirio Blanco</p>
+    </div>
   </section>
 
   <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
@@ -162,11 +259,15 @@ let currentIndex = 0;
 
 const grid = document.getElementById('image-grid');
 images.forEach((src, index) => {
+  const fig = document.createElement('figure');
+  if (index === 0) fig.classList.add('fd-big');
   const img = document.createElement('img');
   img.src = src;
   img.alt = `La Inteligencia de las Flores — FullDome imagen ${index + 1}`;
+  img.loading = 'lazy';
   img.onclick = () => openLightbox(index);
-  grid.appendChild(img);
+  fig.appendChild(img);
+  grid.appendChild(fig);
 });
 
 function openLightbox(index) {
